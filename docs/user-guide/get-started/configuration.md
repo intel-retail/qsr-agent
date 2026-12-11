@@ -99,6 +99,11 @@ mcp_servers:
   the host to `QSR_EXTRA_NO_PROXY`.
 - **Disable a service:** set `enabled: false`.
 
+With `make up`, each `${VARIABLE}` in an entry, such as a URL or token, is read
+from `.env.example`. To use a variable of your own, add it there and run
+`make up`. A variable that is not set is empty: a service with an empty URL is
+not registered, and an empty token makes the connection fail.
+
 The preconfigured entries read their URLs from `.env.example`. Leave a URL
 empty to skip that service. After changing a URL, run `make up`:
 
