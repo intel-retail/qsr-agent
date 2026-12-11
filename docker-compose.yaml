@@ -133,6 +133,8 @@ services:
         required: false
       weather:
         condition: service_healthy
+    # Lets ${VARIABLE}s in agent-config/hermes/*.yaml use any .env setting; `environment` wins.
+    env_file: .env
     environment:
       <<: *proxy-env
       MODEL_ID: ${MODEL_ID:?Set MODEL_ID in .env.example}
