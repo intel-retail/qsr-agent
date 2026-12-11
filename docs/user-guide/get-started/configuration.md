@@ -96,6 +96,25 @@ mcp_servers:
   the host to `QSR_EXTRA_NO_PROXY`.
 - **Disable a service:** set `enabled: false`.
 
+Each `${VARIABLE}` in an entry, such as a URL or token, is read from the
+`qsr-agent` container's environment. For a variable of your own, add it to
+`.env.example` and to the existing `environment:` list of the `qsr-agent`
+service in `docker-compose.yaml`, then run `make up`:
+
+```yaml
+services:
+  qsr-agent:
+    environment:
+      # ...existing entries...
+      YOUR_SERVICE_MCP_URL: ${YOUR_SERVICE_MCP_URL:-}
+      YOUR_SERVICE_MCP_TOKEN: ${YOUR_SERVICE_MCP_TOKEN:-}
+```
+
+A variable set only in `.env.example` is empty inside the container: a service
+with an empty URL is not registered, and an empty token makes the connection
+fail. A URL written directly in the entry, as in the example above, needs
+neither step.
+
 The preconfigured entries read their URLs from `.env.example`. Leave a URL
 empty to skip that service. After changing a URL, run `make up`:
 
